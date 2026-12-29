@@ -20,8 +20,7 @@
 .t-pismo .link{display:block;margin:12px auto 0;font-family:var(--sans)}
 
 /* izbor sastojaka */
-.t-kat{margin-top:26px}
-.t-kat h2{font-size:28px;margin-bottom:12px}
+.t-sve{margin-top:20px}
 .t-police,.t-police-g>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:9px}
 .t-sas{position:relative;display:grid;justify-items:center;align-content:start;gap:4px;min-height:104px;padding:10px 4px 8px;border:2px solid transparent;border-radius:3px;background:var(--svetla);box-shadow:var(--senka);cursor:pointer;line-height:1.12;font-size:16px;overflow-wrap:break-word;hyphens:auto;transition:transform .18s var(--izlaz),border-color .15s,background-color .15s}
 .t-sas svg{width:54px;height:54px;transition:transform .25s var(--izlaz)}
@@ -104,6 +103,17 @@ body.t-svecano{background:var(--teal-tamni)}
 .t-ztekst .t-udah{padding-top:24px;font-size:34px!important;line-height:1.2;animation:ulaz 1.4s var(--izlaz)}
 .t-zelja .t-torta{height:clamp(180px,36svh,430px)}
 .t-sija{filter:drop-shadow(0 0 46px rgb(255 196 92/.3))}
+/* zatvorene oči */
+body.t-oci{background:#030809}
+.t-oci #traka{visibility:hidden}
+.t-oci .t-sija{filter:none}
+.t-oci .t-ztekst{position:relative;z-index:1}
+.t-senka{fill:#030809;opacity:.8;animation:t-pojavi 2.5s}
+.t-senka.nestaje{opacity:0}
+@keyframes t-pojavi{from{opacity:0}}
+.t-ztekst .t-zatvori{font:700 clamp(42px,13vw,72px)/1.02 var(--serif)!important;color:#FFB488;animation:t-disi 6s ease-in-out infinite}
+.t-ztekst .t-zamisli{font-size:clamp(28px,8vw,42px);font-style:italic;line-height:1.15}
+@keyframes t-disi{50%{opacity:.6}}
 .t-zdugme{min-height:104px}
 .t-zdugme .link{color:var(--krem);margin-top:6px}
 .nestaje{opacity:0;transition:opacity .8s}
@@ -117,7 +127,7 @@ body.t-svecano{background:var(--teal-tamni)}
 .t-final{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;max-width:640px;min-height:100%;margin:0 auto;padding:36px 20px calc(24px + env(safe-area-inset-bottom));text-align:center;color:var(--krem);text-wrap:balance}
 .t-wait{font:700 clamp(32px,9.6vw,58px)/1.1 var(--mono)}
 .t-really{font:italic clamp(25px,7vw,38px)/1.25 var(--serif);animation:ulaz 1.2s var(--izlaz)}
-.t-final h1{color:#FFB488;font-size:clamp(44px,13.5vw,84px);line-height:1}
+.t-final h1{color:#FFB488;font-size:clamp(36px,11.4vw,76px);line-height:1}
 .t-prava{font:clamp(23px,6.4vw,32px)/1.3 var(--serif)}
 .t-pogledaj{padding:12px 20px 8px;background:var(--nar);color:#22201c;font:700 clamp(23px,6.8vw,36px)/1.1 var(--mono);transform:rotate(-2deg)}
 .t-srecan{font:700 clamp(34px,10.4vw,60px)/1.05 var(--serif)}

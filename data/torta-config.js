@@ -15,7 +15,8 @@ window.TORTA_CONFIG = {
     dugme: "KRENI SA PRAVLJENJEM! ŠTA ČEKAŠ?"
   },
 
-  /* Poruka (treće polje) se prikazuje samo kada se izabere taj sastojak. */
+  /* Na ekranu su svi sastojci izmešani zajedno; grupe su ovde samo radi preglednosti.
+     Poruka (treće polje) se prikazuje samo kada se izabere taj sastojak. */
   kategorije: [
     { naslov: "Osnovni sastojci", stavke: [
       ["brasno", "Brašno"], ["med", "Med"], ["secer", "Šećer"], ["jaja", "Jaja"], ["maslac", "Maslac"], ["soda", "Soda bikarbona"],
@@ -83,14 +84,21 @@ window.TORTA_CONFIG = {
       "Zatvori oči, zamisli želju i potrudi se da je zamisliš što jasnije.",
       "Ne moraš nikome da je kažeš. Neke želje su najlepše kada ostanu samo tvoje."
     ],
+    zatvaram: "ZATVARAM OČI",
+    zatvori: "Zatvori oči, Saro",
+    zamisli: "i zamisli želju.",
+    zvonce: "Ne žuri. Otvori oči tek kada čuješ zvonce.",
+    bezZvuka: "Ne žuri. Polako izbroj do 30, pa otvori oči.",   // kada je zvuk u igri isključen
+    sekundi: 30,
+    otvori: "Otvori oči, Saro.",
     dugme: "ZAMISLILA SAM ŽELJU ❤️",
     udah: "Dobro. Sada duboko udahni...",
     duvni: "DUVNI SVEĆICE!"
   },
   kraj: {
-    prvo: "WAIT A SECOND...",
-    drugo: "Did you really think your birthday cake was only digital?",
-    iznenadjenje: "SURPRISE, SARO! ❤️",
+    prvo: "ČEKAJ MALO...",
+    drugo: "Zar si stvarno mislila da je tvoja torta samo na ekranu?",
+    iznenadjenje: "IZNENAĐENJE, SARO! ❤️",
     prava: "Tvoja prava rođendanska torta te čeka u stvarnom svetu!",
     pogledaj: "POGLEDAJ OKO SEBE!",
     srecan: "SREĆAN ROĐENDAN!"

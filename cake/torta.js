@@ -59,6 +59,7 @@
   }
   const pop = () => ton(520, 0, .09, .07, "triangle", 760);
   const fanfara = () => [523, 659, 784, 1047].forEach((f, i) => ton(f, i * .15, .35, .1, "triangle"));
+  const zvonce = () => { [0, 1.5, 3].forEach((t) => { ton(1047, t, 2.2, .16); ton(2094, t, 1.4, .05); ton(1568, t + .12, 1.8, .07); }); try { if (navigator.vibrate) navigator.vibrate([180, 120, 180]); } catch (_) { /* ništa */ } };
   function mikserDa() {
     if (!zvukDa() || !ac || mikser) return;
     try {
@@ -93,6 +94,8 @@
   /* gde stoje svećice i natpis (pomeraj od sredine) */
   const RASPORED = { krug: [-42, 22], srce: [-22, 20], kvadrat: [-42, 22], pravougaonik: [-32, 18], zvezda: [-24, 20] };
 
+  /* svi sastojci zajedno, izmešani; redosled je uvek isti da se ne bi premeštali kada se vrati */
+  const IZMESANI = SVI.map((x, i) => [sr(i * 7 + 5), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
   const tacke = (r, t) => r.map((x, i) => { const a = i / N * TAU; return [CX + R * x * t * Math.cos(a), CY + R * F * x * t * Math.sin(a)]; });
   const put = (P) => "M" + P.map((p) => p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L") + "Z";
   function poLuku(P, n, pomak = 0) {                           // n tačaka na jednakom razmaku
@@ -280,7 +283,7 @@
 
     sastojci() {
       kutija.innerHTML = `<div class="t-glava"><h1>${esc(C.sastojciNaslov)}</h1><p>${esc(C.sastojciTekst)}</p></div>
-        ${C.kategorije.map((k) => `<section class="t-kat"><h2>${esc(k.naslov)}</h2><div class="t-police">${k.stavke.map(([id, ime]) => `<button type="button" class="t-sas" data-id="${id}" aria-pressed="${T.sastojci.includes(id)}">${sl(id)}<span>${esc(ime)}</span></button>`).join("")}</div></section>`).join("")}
+        <div class="t-police t-sve">${IZMESANI.map(([id, ime]) => `<button type="button" class="t-sas" data-id="${id}" aria-pressed="${T.sastojci.includes(id)}">${sl(id)}<span>${esc(ime)}</span></button>`).join("")}</div>
         <div class="t-traka"><div class="t-poruka" id="t-poruka" role="status"></div><p class="t-broj" id="t-broj"></p><div class="t-red jedan"><button type="button" class="dugme narandzasto" id="t-dalje">${esc(C.sastojciDugme)}</button></div><button type="button" class="link" id="t-nazad">Nazad</button></div>`;
       const por = $("#t-poruka"); let tajmer = 0;
       const broj = () => { $("#t-broj").textContent = T.sastojci.length ? `Izabrano: ${T.sastojci.length}` : "Još ništa nije u činiji"; };
@@ -454,13 +457,32 @@
 
   function zelja() {
     const Z = C.zelja; T.zavrseno = true; pamti(); neGasiEkran();
-    kutija.innerHTML = `<div class="t-zelja"><div class="t-ztekst" id="t-ztekst">${Z.tekst.map((x) => `<p>${esc(x)}</p>`).join("")}</div>${platno("t-sija")}<div class="t-zdugme" id="t-zdugme"><button type="button" class="dugme narandzasto" id="t-zam">${esc(Z.dugme)}</button><button type="button" class="link" id="t-nazad">Još malo da doteram tortu</button></div></div>`;
+    kutija.innerHTML = `<div class="t-zelja"><div class="t-ztekst" id="t-ztekst">${Z.tekst.map((x) => `<p>${esc(x)}</p>`).join("")}</div>${platno("t-sija")}<div class="t-zdugme" id="t-zdugme"><button type="button" class="dugme narandzasto" id="t-oci">${esc(Z.zatvaram)}</button><button type="button" class="link" id="t-nazad">Još malo da doteram tortu</button></div></div>`;
     crtaj();
     let tajmeri = [], duva = false;
     const posle = (ms, f) => tajmeri.push(setTimeout(f, ms));
-    cisti = () => { tajmeri.forEach(clearTimeout); $("#t-mrak")?.remove(); };
+    cisti = () => { tajmeri.forEach(clearTimeout); $("#t-mrak")?.remove(); document.body.classList.remove("t-oci"); };
     $("#t-nazad").onclick = nazad;
-    $("#t-zam").onclick = () => {
+    /* zatvorene oči: mrak, samo plamen i poruka; zvonce javlja kada je vreme da ih otvori */
+    $("#t-oci").onclick = () => {
+      if (zvukDa()) ton(330, 0, 1.2, .04);                     // dodir "budi" zvuk na telefonu
+      document.body.classList.add("t-oci");
+      const slika = $("#t-torta"), vatre = [...slika.children].filter((g) => $(".t-vatra", g));
+      slika.insertAdjacentHTML("beforeend", `<rect class="t-senka" x="-60" y="-20" width="520" height="460"/>`);
+      vatre.forEach((g) => slika.append(g));
+      $("#t-ztekst").innerHTML = `<p class="t-zatvori">${esc(Z.zatvori)}</p><p class="t-zamisli">${esc(Z.zamisli)}</p><p>${esc(zvukDa() ? Z.zvonce : Z.bezZvuka)}</p>`;
+      $("#t-zdugme").innerHTML = "";
+      scrollTo(0, 0);
+      posle(Z.sekundi * 1000, () => {
+        zvonce();
+        document.body.classList.remove("t-oci");
+        $(".t-senka")?.classList.add("nestaje");
+        $("#t-ztekst").innerHTML = `<p class="t-udah">${esc(Z.otvori)}</p>`;
+        $("#t-zdugme").innerHTML = `<button type="button" class="dugme narandzasto t-stize" id="t-zam">${esc(Z.dugme)}</button>`;
+        $("#t-zam").onclick = udahni;
+      });
+    };
+    const udahni = () => {
       $("#t-ztekst").innerHTML = `<p class="t-udah">${esc(Z.udah)}</p>`;
       $("#t-zdugme").innerHTML = "";
       /* dugme stigne posle nekoliko mirnih sekundi i onda čeka koliko god treba */
